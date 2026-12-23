@@ -111,6 +111,19 @@
 .certificate-preview>span{padding:0 8px 4px}
 .media-dialog,.case-dialog{border-radius:22px}
 .dialog-close,.dialog-pager button,.consent-actions button{border-radius:12px}
-.consent-panel{border-radius:22px;background:#fffffff2;color:var(--ink)}
+.consent-panel{border-radius:22px;background:#fff;color:var(--ink)}
 .page-cta h2{line-height:1.02}
 .media-dialog,.case-dialog,.consent-panel{overscroll-behavior:contain}
+
+/* --- Cookie panel: a small solid card that leaves the hero controls free --- */
+.consent-panel{inset-inline:auto 24px;bottom:24px;width:min(400px,calc(100% - 40px));margin:0;flex-direction:column;align-items:stretch;gap:14px;padding:18px 20px 20px;border-color:#1b123026;box-shadow:0 24px 50px -20px #1b123080}
+.consent-panel[hidden]{display:none}
+.consent-panel h2{font-size:1.25rem;margin-bottom:4px}
+.consent-panel p{line-height:1.5}
+.consent-actions button{flex:1}
+@media(min-width:901px){.home .consent-panel{bottom:104px}}
+@media(max-width:620px){
+ .consent-panel{inset-inline:10px;bottom:10px;width:auto;gap:10px;padding:12px 14px;border-radius:18px}
+ .consent-panel h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+ .consent-panel p{line-height:1.4}
+}

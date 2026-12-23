@@ -11,6 +11,27 @@
    matchMedia('(max-width:900px)').addEventListener('change',closeMenu);
    nav.querySelectorAll('a').forEach(a=>{const url=new URL(a.href);if(!url.hash&&url.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,''))a.setAttribute('aria-current','page');});
  }
+ // The header steps aside while reading down and returns on the way up.
+ const header=document.querySelector('.site-header');
+ if(header){
+  let last=scrollY,queued=0;
+  const place=()=>{
+   queued=0;const y=Math.max(0,scrollY),top=y<24;
+   header.classList.toggle('at-top',top);
+   if(top||y<last-4||menu?.getAttribute('aria-expanded')==='true')header.classList.remove('is-away');
+   else if(y>last+4)header.classList.add('is-away');
+   document.documentElement.classList.toggle('header-shown',!header.classList.contains('is-away'));
+   if(Math.abs(y-last)>4||top)last=y;
+  };
+  addEventListener('scroll',()=>{if(!queued)queued=requestAnimationFrame(place);},{passive:true});place();
+ }
+ // Glass slabs lean towards the pointer and carry its light.
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('[data-tilt]').forEach(slab=>{
+  const area=slab.closest('.work-card')||slab;let queued=0,event=null;
+  const lean=()=>{queued=0;const r=area.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;slab.style.setProperty('--ry',(x*13).toFixed(2)+'deg');slab.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');slab.style.setProperty('--mx',((x+.5)*100).toFixed(1)+'%');slab.style.setProperty('--my',((y+.5)*100).toFixed(1)+'%');};
+  area.addEventListener('pointermove',e=>{if(reduce.matches)return;event=e;if(!queued)queued=requestAnimationFrame(lean);});
+  area.addEventListener('pointerleave',()=>{cancelAnimationFrame(queued);queued=0;['--rx','--ry','--mx','--my'].forEach(v=>slab.style.removeProperty(v));});
+ });
  document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
  const animations=new Set();
  const finish=()=>{animations.forEach(a=>a.finish());animations.clear();};
@@ -47,9 +68,12 @@
  }
  if(readingBody||timelines.length){addEventListener('scroll',scheduleProgress,{passive:true});addEventListener('resize',scheduleProgress,{passive:true});document.fonts?.ready.then(scheduleProgress);addEventListener('load',scheduleProgress);scheduleProgress();}
  document.querySelectorAll('form[data-ajax-form]').forEach(form=>{
+  // Spam guard: bots fill the hidden _gotcha field or submit within seconds of load.
+  const shownAt=Date.now();
   form.addEventListener('submit',async e=>{
    if(!window.fetch||!window.FormData)return;e.preventDefault();if(!form.reportValidity())return;
    const button=form.querySelector('button[type=submit]'),status=form.querySelector('.form-status');if(!button||!status)return;
+   if(form.querySelector('[name=_gotcha]')?.value||Date.now()-shownAt<3000){if(form.dataset.successUrl){location.assign(form.dataset.successUrl);return;}status.textContent='Děkuji za zprávu, ozvu se vám na uvedený e-mail.';form.reset();return;}
    button.disabled=true;form.setAttribute('aria-busy','true');status.removeAttribute('data-error');status.textContent='Odesílám vaši zprávu…';
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
    try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error('Submission failed');

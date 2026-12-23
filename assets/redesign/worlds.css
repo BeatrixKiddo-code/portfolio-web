@@ -1,0 +1,28 @@
+/* Worlds: each client's colours and display type, shared by the homepage and the portfolio.
+   Type subsets come from open-licensed (OFL) families used in the client projects. */
+@font-face{font-family:"W Figtree";font-display:swap;src:url("/fonts/worlds/figtree-b.woff2") format("woff2");unicode-range:U+0100-024F}
+@font-face{font-family:"W Figtree";font-display:swap;src:url("/fonts/worlds/figtree-a.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"W Literata";font-display:swap;font-weight:700;src:url("/fonts/worlds/literata-b.woff2") format("woff2");unicode-range:U+0100-024F}
+@font-face{font-family:"W Literata";font-display:swap;font-weight:700;src:url("/fonts/worlds/literata-a.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"W Playfair";font-display:swap;src:url("/fonts/worlds/playfair-b.woff2") format("woff2");unicode-range:U+0100-024F}
+@font-face{font-family:"W Playfair";font-display:swap;src:url("/fonts/worlds/playfair-a.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"W Montserrat";font-display:swap;font-weight:700;src:url("/fonts/worlds/montserrat-b.woff2") format("woff2");unicode-range:U+0100-024F}
+@font-face{font-family:"W Montserrat";font-display:swap;font-weight:700;src:url("/fonts/worlds/montserrat-a.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"W Instrument";font-display:swap;font-weight:700;src:url("/fonts/worlds/instrument-b.woff2") format("woff2");unicode-range:U+0100-024F}
+@font-face{font-family:"W Instrument";font-display:swap;font-weight:700;src:url("/fonts/worlds/instrument-a.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+:root,[data-world=zaneta]{--w-bg:#dcc8ec;--w-ink:#1b1230;--w-muted:#3d3155;--w-accent:#5526c9;--w-on-accent:#fff;--w-font:"W Newsreader",Georgia,serif;--w-weight:400;--w-track:-.035em;--w-case:none;--w-scale:1;--w-mark:none}
+[data-world=malir]{--w-bg:#f9f9f7;--w-ink:#262626;--w-muted:#595955;--w-accent:#f7d94c;--w-on-accent:#262626;--w-font:"W Figtree",var(--sans);--w-track:-.02em;--w-case:uppercase;--w-scale:.72;--w-mark:linear-gradient(transparent 56%,#f7d94c 56%,#f7d94c 86%,transparent 86%)}
+[data-world=marina]{--w-bg:#133451;--w-ink:#f2ece0;--w-muted:#b3bcc6;--w-accent:#d8b574;--w-on-accent:#0b1c2e;--w-font:"W Newsreader",Georgia,serif;--w-track:-.005em;--w-case:uppercase;--w-scale:.62}
+[data-world=vytahy]{--w-bg:#e6eef6;--w-ink:#151a28;--w-muted:#465066;--w-accent:#232a6b;--w-on-accent:#fff;--w-font:"W Instrument",var(--sans);--w-weight:700;--w-track:-.045em;--w-scale:.94}
+[data-world=lucie]{--w-bg:#1d130f;--w-ink:#f7efe4;--w-muted:#b9ada0;--w-accent:#d9b06c;--w-on-accent:#1b120a;--w-font:"W Playfair",Georgia,serif;--w-track:-.025em;--w-scale:.94}
+[data-world=provasklid]{--w-bg:#d9e9fa;--w-ink:#2b4470;--w-muted:#456089;--w-accent:#33598f;--w-on-accent:#fff;--w-font:"W Montserrat",var(--sans);--w-weight:700;--w-track:-.05em;--w-scale:.76}
+[data-world=jansaprax]{--w-bg:#d29d60;--w-ink:#1c1a18;--w-muted:#38291a;--w-accent:#1c1a18;--w-on-accent:#f3ece2;--w-font:"W Literata",Georgia,serif;--w-weight:700;--w-track:-.045em;--w-scale:.84}
+[data-world=caffe]{--w-bg:#f4cf62;--w-ink:#43210f;--w-muted:#5f3a20;--w-accent:#6d3a22;--w-on-accent:#fff6e2;--w-font:"W Playfair",Georgia,serif;--w-track:-.025em;--w-scale:.94}
+[data-world=astroflora]{--w-bg:#0c0618;--w-ink:#eee6ff;--w-muted:#b3a6cf;--w-accent:#c35cff;--w-on-accent:#13041f;--w-font:"W Figtree",var(--sans);--w-track:-.045em;--w-scale:1}
+[data-world=hroby]{--w-bg:#dfe6dc;--w-ink:#2b362d;--w-muted:#4a574c;--w-accent:#4b5f4e;--w-on-accent:#fff;--w-font:"W Figtree",var(--sans);--w-track:-.01em;--w-case:uppercase;--w-scale:.82}
+
+.world-type{font-family:var(--w-font);font-weight:var(--w-weight);letter-spacing:var(--w-track);text-transform:var(--w-case);color:var(--w-ink)}
+/* A desktop screen with the phone version standing in front of it. */
+.device-phone{position:absolute;z-index:2;aspect-ratio:390/800;overflow:hidden;border:5px solid #101114;border-radius:26px;background:#101114;box-shadow:0 24px 50px -12px #0009}
+.device-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px}

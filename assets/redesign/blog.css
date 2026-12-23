@@ -45,7 +45,7 @@
 .article-page .article-toc nav a { display:block; padding:8px 0 8px 14px; border-inline-start:1px solid #1b123029; font-size:.875rem; line-height:1.6; color:var(--muted); }
 .article-page .article-toc nav a[aria-current=location] { color:var(--ink); border-color:var(--accent); }
 .article-page .article-back { display:inline-flex; align-items:center; gap:20px; padding-block:18px 8px; font-size:.875rem; color:var(--muted); }
-.article-page .article-back>span { color:var(--ink); }
+
 .article-page .article-body { min-width:0; max-width:68ch; padding:0; margin:0; font-size:1.0625rem; line-height:1.8; color:#3a3148; }
 .article-page .article-body h2 { font-family:var(--display); font-size:clamp(1.875rem,2.7vw,2.5rem); font-weight:400; letter-spacing:-.025em; line-height:1.12; margin-block:64px 24px; scroll-margin-block-start:40px; }
 .article-page .article-body>h2:first-child { margin-block-start:0; }

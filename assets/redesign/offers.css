@@ -15,7 +15,7 @@
 .offer-package li{padding:9px 0 9px 20px;position:relative}
 .offer-package li::before{content:'+';position:absolute;left:0;color:var(--accent)}
 .offer-package-link{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;border-top:1px solid var(--line);font-size:.9375rem;margin-top:auto}
-.offer-package-link>span{font-size:1.5rem;line-height:1}
+
 .offers-config-section{background:#efe7f7}
 .offers-config{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:start}
 .calculator-modules{min-width:0}
@@ -48,7 +48,7 @@
 .offers-total{border-top:1px solid #1b12304b;padding-top:28px;margin-top:28px}
 .offers-total>span{display:block;font-size:.875rem;color:var(--muted)}
 .offers-total output{display:block;margin-top:12px;color:var(--ink);font-size:clamp(2.5rem,4vw,4rem);line-height:1.1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.offers-summary .button{display:flex;justify-content:space-between;gap:20px;width:100%;margin-top:32px;font-size:.9375rem}
+.offers-summary .button{display:flex;width:100%;margin-top:32px;font-size:.9375rem}
 .offers-summary-note{font-size:.875rem;line-height:1.8;margin-top:20px;max-width:44ch}
 .offers-services{border-top:1px solid var(--line)}
 .offers-services article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;padding:30px 0;border-bottom:1px solid var(--line)}

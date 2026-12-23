@@ -132,7 +132,7 @@
   const dock = document.createElement('a');
   dock.className = 'price-dock';
   dock.href = '#summary-heading';
-  dock.innerHTML = `${drawing}<span class="price-dock-copy"><span>Orientační cena</span><strong></strong></span><span class="price-dock-go">Souhrn <span aria-hidden="true">↓</span></span>`;
+  dock.innerHTML = `${drawing}<span class="price-dock-copy"><span>Orientační cena</span><strong></strong></span><span class="price-dock-go">Souhrn</span>`;
   calculator.append(dock);
   const list = calculator.querySelector('.calculator-modules');
   const summaryBox = calculator.querySelector('.offers-summary');

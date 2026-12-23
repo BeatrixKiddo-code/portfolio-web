@@ -30,7 +30,7 @@
 .hero-note strong,.hero-description strong{font-weight:600;color:var(--w-ink)}
 .hero-links{display:flex;flex-wrap:wrap;gap:6px 24px}
 .hero .text-link,.worlds-reset{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0;border:0;background:none;color:var(--w-ink);font-size:1rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb,var(--w-ink) 45%,transparent)}
-.hero .text-link>span{color:inherit;font-size:inherit}
+
 .hero :focus-visible,.site-header.at-top :focus-visible{outline-color:var(--w-ink)}
 .hero-stage{grid-area:stage;min-height:min(56svh,560px);margin:clamp(0px,2svh,24px) 0 0 48px}
 .hero-dock{grid-area:dock;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px clamp(18px,3svh,34px)}
@@ -99,7 +99,7 @@
 .feature-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-block-start:auto}
 .button-world{color:var(--w-on-accent);background:var(--w-accent)}
 .feature-links .text-link{gap:10px;font-size:1rem;min-height:44px}
-.feature-links .text-link>span{color:inherit}
+
 .work-card :focus-visible{outline-color:var(--w-ink)}
 @media(hover:hover) and (pointer:fine){
   .button-world:hover{background:color-mix(in srgb,var(--w-accent) 86%,var(--w-ink))}

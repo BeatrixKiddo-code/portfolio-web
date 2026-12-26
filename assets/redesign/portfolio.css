@@ -26,17 +26,9 @@
 .case-notes dl { margin:0; display:grid; gap:22px; }
 .case-notes dt { color:var(--muted); font-size:.875rem; line-height:1.5; margin-block-end:6px; }
 .case-notes dd { color:var(--ink); font-size:.9375rem; line-height:1.7; margin:0; }
-.case-notes h3 { margin-block:28px 12px; color:var(--ink); font-size:.9375rem; line-height:1.5; }
-.case-notes ul { list-style:none; padding:0; margin:0; display:grid; gap:11px; }
-.case-notes li { position:relative; padding-inline-start:17px; color:var(--muted); font-size:.9375rem; line-height:1.65; }
-.case-notes li::before { content:'—'; position:absolute; inset-inline-start:0; color:var(--accent); }
-.case-offer,.case-price { display:flex; align-items:center; justify-content:space-between; gap:40px; margin-block-start:48px; padding-block-start:24px; border-block-start:1px solid var(--line); }
+.case-offer { display:flex; align-items:center; justify-content:space-between; gap:40px; margin-block-start:48px; padding-block-start:24px; border-block-start:1px solid var(--line); }
 .case-offer>p { max-width:65ch; font-size:1rem; line-height:1.75; }
-.case-offer .text-link,.case-price .text-link { flex-shrink:0; font-size:.9375rem; }
-.case-price>p { font-size:1rem; color:var(--ink); }
-.case-coming { padding-block:48px 96px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:64px; }
-.case-coming h2 { font-size:clamp(2rem,3vw,3rem); }
-.case-coming>p { font-size:1rem; line-height:1.75; max-width:58ch; }
+.case-offer .text-link { flex-shrink:0; font-size:.9375rem; }
 .case-dialog { width:min(1440px,calc(100vw - 64px)); max-height:calc(100dvh - 64px); border:1px solid #1b123056; padding:0; background:var(--bg); color:var(--ink); }
 .case-dialog::backdrop { background:#000d; }
 .case-dialog-bar { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 24px; border-block-end:1px solid var(--line); }
@@ -66,21 +58,17 @@
  .case-body { grid-template-columns:1fr; gap:32px; margin-block-start:32px; }
  .case-notes { padding-block-start:24px; }
  .case-notes dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
- .case-notes h3 { margin-block-start:24px; }
- .case-notes ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; }
  .case-zoom-label { inset-inline-end:12px; inset-block-end:12px; font-size:.875rem; padding:8px 10px; gap:10px; }
  .case-image-caption { font-size:.875rem; gap:16px; }
- .case-price { align-items:start; flex-direction:column; gap:16px; }
- .case-coming { padding-block:32px 64px; grid-template-columns:1fr; gap:24px; }
  .case-dialog { width:calc(100vw - 24px); max-height:calc(100dvh - 24px); }
  .case-dialog-bar { padding:14px 16px; gap:16px; }
  .case-dialog-media { max-height:calc(100dvh - 110px); }
 }
 @media(max-width:400px) {
- .case-notes dl,.case-notes ul { grid-template-columns:1fr; }
+ .case-notes dl { grid-template-columns:1fr; }
  .case-image-caption { align-items:start; flex-direction:column; gap:8px; }
  .case-zoom-label { inset-inline-end:8px; inset-block-end:8px; font-size:.875rem; }
- .case-price .text-link,.case-offer .text-link { gap:14px; font-size:.875rem; }
+ .case-offer .text-link { gap:14px; font-size:.875rem; }
 }
 @media(prefers-reduced-motion:reduce) {
  .case-zoom img,.case-index a { transition:none; }
@@ -106,7 +94,6 @@
 .case-world .is-mockup .case-zoom img { aspect-ratio:1080/600; object-fit:cover; object-position:50% 60%; }
 .case-detail { padding-block:64px 112px; }
 .case-detail .case-body { margin-block-start:0; }
-.case-notes li::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); inset-block-start:.6em; }
 .case-index-wrap { transition:inset-block-start 260ms cubic-bezier(.23,1,.32,1); }
 .header-shown .case-index-wrap { inset-block-start:72px; }
 .case-index { padding-block:12px; }
@@ -129,3 +116,10 @@
 .case-world .case-zoom-label { border-radius:12px; inset-block-end:30px; inset-inline-start:34px; }
 .case-index-wrap { background:#f8f4fc; }
 @media(max-width:740px) { .case-world .case-zoom-label { inset-block-end:20px; inset-inline-start:20px; } }
+.case-image-caption a:only-child { margin-inline-start:auto; }
+@media(max-width:480px) { .case-image-caption a:only-child { margin-inline-start:0; } }
+@media(max-width:740px) {
+ .case-world .case-zoom-label { justify-content:center; width:44px; height:44px; padding:0; gap:0; font-size:0; }
+ .case-zoom-label>span { font-size:1.375rem; line-height:1; }
+ .case-world .case-image-caption { align-items:center; }
+}

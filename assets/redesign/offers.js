@@ -3,6 +3,8 @@
   const calculator = document.querySelector('.pricing-page #calculator');
   if (!calculator) return;
   const modules = [...calculator.querySelectorAll('.calculator-modules input[type="checkbox"][data-price]')];
+  const pages = calculator.querySelector('#extra-pages');
+  const moduleIndex = (module) => Number(module.id.replace('module-', ''));
   const totalOutput = calculator.querySelector('#total-price');
   const summary = calculator.querySelector('#summary-items');
   const packageField = document.querySelector('#package');
@@ -16,10 +18,12 @@
   let feedback = null;
 
   function selectedModules() {
-    return modules.filter((module) => module.checked).map((module) => ({
+    const extra = Number(pages?.value || 0);
+    const subpages = extra ? [{ name: `${pages.dataset.name} (${extra})`, price: extra * Number(pages.dataset.price) }] : [];
+    return subpages.concat(modules.filter((module) => module.checked).map((module) => ({
       name: module.closest('label')?.querySelector('span')?.textContent.trim() || module.dataset.name,   // the wording the visitor ticked
       price: Number(module.dataset.price)
-    }));
+    })));
   }
 
   function configuration() {
@@ -81,6 +85,7 @@
   }
 
   modules.forEach((module) => module.addEventListener('change', () => updateSummary(true)));
+  pages?.addEventListener('change', () => updateSummary(true));
   document.querySelector('#calculator-cta')?.addEventListener('click', () => {
     if (packageField) packageField.value = 'vlastni';
     attachConfiguration();
@@ -148,7 +153,8 @@
   }
 
   function drawSketch(total) {
-    const on = new Set(modules.map((module, index) => (module.checked ? index : -1)));
+    const on = new Set(modules.filter((module) => module.checked).map(moduleIndex));
+    for (let page = 0; page < Number(pages?.value || 0); page += 1) on.add(page);
     calculator.querySelectorAll('svg.sketch').forEach((svg) => {
       svg.querySelectorAll('[data-on]').forEach((element) => element.classList.toggle('is-on', on.has(Number(element.dataset.on))));
       svg.classList.toggle('has-identity', on.has(13));

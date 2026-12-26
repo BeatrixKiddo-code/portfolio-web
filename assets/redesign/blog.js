@@ -43,13 +43,15 @@
       });
     };
     if (headings.length) activate(headings[0].id);
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) activate(visible[0].target.id);
-      }, { rootMargin: '-12% 0px -68% 0px', threshold: 0 });
-      headings.forEach(heading => observer.observe(heading));
-    }
+    let queued = false;
+    const follow = () => {
+      queued = false;
+      const passed = headings.filter(heading => heading.getBoundingClientRect().top < innerHeight * .33);
+      if (headings.length) activate((passed.at(-1) || headings[0]).id);
+    };
+    addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(follow); }
+    }, { passive: true });
     toc.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (link) {
